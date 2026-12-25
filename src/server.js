@@ -34,6 +34,10 @@ function createApp() {
     message: { error: 'Too many authentication requests. Please try again shortly.' },
   });
 
+  app.get('/wake-up', (_req, res) => {
+    res.status(200).json({ status: 'ok' });
+  });
+
   app.get('/health', (_req, res) => {
     const db = getDbStatus();
     res.status(db === 'connected' ? 200 : 503).json({

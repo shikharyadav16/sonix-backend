@@ -58,6 +58,7 @@ Node.js (Express + MongoDB + JWT) backend for [Sonix Music](https://github.com/s
 
 | Method | Endpoint | Auth | Description |
 | --- | --- | --- | --- |
+| `GET` | `/wake-up` | Public | Lightweight keep-alive endpoint returning `{ "status": "ok" }`. |
 | `GET` | `/health` | Public | Server, MongoDB connection, and Google config status. |
 | `GET` | `/api/app/version` | Public | Returns `{ latestVersion, updateUrl, message }` from `sonix_app.app_config` (or `.env` fallback). |
 | `POST` | `/api/auth/google` | Public | Verifies `{ idToken, language }`, upserts user in `sonix_app.users`, and returns `{ token, user }`. |
