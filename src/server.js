@@ -5,8 +5,6 @@ const rateLimit = require('express-rate-limit');
 const { config, validateConfig } = require('./config');
 const { connectDatabase, getDbStatus, disconnectDatabase } = require('./db');
 const authRoutes = require('./routes/auth');
-const appRoutes = require('./routes/app');
-const { AppConfig } = require('./models/AppConfig');
 
 function buildCorsOptions() {
   if (config.corsOrigin === '*') {
@@ -48,7 +46,6 @@ function createApp() {
   });
 
   app.use('/api/auth', authLimiter, authRoutes);
-  app.use('/api/app', appRoutes);
 
   app.use((_req, res) => {
     res.status(404).json({ error: 'Not found.' });
@@ -72,19 +69,6 @@ function createApp() {
 async function start() {
   validateConfig();
   await connectDatabase();
-
-  // Seed default app_config document in MongoDB once without overwriting live Atlas edits.
-  await AppConfig.updateOne(
-    { _id: 'sonix_app' },
-    {
-      $setOnInsert: {
-        latestVersion: config.latestAppVersion,
-        updateUrl: config.appUpdateUrl,
-        message: config.appUpdateMessage,
-      },
-    },
-    { upsert: true }
-  );
 
   if (config.googleWebClientIds.length === 0) {
     console.warn(

@@ -16,12 +16,6 @@ const config = {
   jwtSecret: (process.env.JWT_SECRET || '').trim(),
   jwtExpiresIn: (process.env.JWT_EXPIRES_IN || '30d').trim(),
   corsOrigin: (process.env.CORS_ORIGIN || '*').trim(),
-  latestAppVersion: (process.env.LATEST_APP_VERSION || '3.0.3').trim(),
-  appUpdateUrl: (process.env.APP_UPDATE_URL || 'https://example.com').trim(),
-  appUpdateMessage: (
-    process.env.APP_UPDATE_MESSAGE ||
-    'To continue using Sonix Music, download the latest version from our official website.'
-  ).trim(),
 };
 
 function validateConfig() {
